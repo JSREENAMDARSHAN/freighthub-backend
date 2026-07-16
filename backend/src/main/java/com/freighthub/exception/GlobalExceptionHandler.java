@@ -32,5 +32,21 @@ public class GlobalExceptionHandler {
         return error;
 
     }
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ExceptionHandler(UserAlreadyExistsException.class)
+    public Map<String,Object> handleUserAlreadyExists(
+            UserAlreadyExistsException ex){
+
+        Map<String,Object> error=new HashMap<>();
+
+        error.put("timestamp",LocalDateTime.now());
+
+        error.put("status",409);
+
+        error.put("message",ex.getMessage());
+
+        return error;
+
+    }
 
 }
